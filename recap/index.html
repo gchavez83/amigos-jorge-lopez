@@ -93,7 +93,8 @@ h2{font-size:clamp(1.5rem,7vw,2.1rem);font-weight:900;line-height:1.08;letter-sp
 .menu .chip{padding:clamp(8px,1.6dvh,13px) 6px;font-size:.88rem;border-radius:14px}
 /* gate */
 #gate{--c1:#3b0764;--c2:#0b0b12;--c3:#ec4899;--c4:#2563eb;--ac:#facc15;overflow-y:auto}
-#gate .body{justify-content:flex-start;padding-top:4dvh;flex:none}
+#gate .body{justify-content:flex-start;padding-top:1dvh;gap:11px;flex:none}
+#gate .chip{padding:clamp(9px,1.7dvh,14px) 6px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
 .chips.three{grid-template-columns:1fr 1fr 1fr}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
@@ -125,10 +126,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <div class="body">
       <div class="k a">Amigos de Jorge Lopez ⚽⚽⚽</div>
       <h1 class="a" style="--i:1">Tu Recap <span class="tag" id="yr">2026</span></h1>
-      <p class="p a" style="--i:2">Un año de chat, resumido para ti. ¿Quién eres?</p>
-      <button class="cta a" id="direct" style="--i:2" hidden></button>
-      <div class="chips a" id="chips" style="--i:3"></div>
-      <button class="ghost a" id="miron" style="--i:4">Solo vengo de mirón 👀 (ver el del grupo)</button>
+      <p class="p a" style="--i:2">Un año de chat, resumido para ti.</p>
+      <button class="cta a" id="miron" style="--i:2">▶ Ver el recap del grupo</button>
+      <p class="p a" style="--i:3">O elige tu nombre para ver el tuyo:</p>
+      <div class="chips a" id="chips" style="--i:4"></div>
     </div>
   </section>
   <section id="story" hidden>
@@ -306,7 +307,6 @@ function start(p) {
   who = p; slides = build(p);
   $('#prog').innerHTML = slides.map(() => '<i><b></b></i>').join('');
   $('#gate').hidden = true; $('#story').hidden = false;
-  try { history.replaceState(null, '', p ? '?yo=' + p.id : location.pathname); localStorage.setItem('recap-yo', p ? p.id : ''); } catch (e) {}
   show(0);
 }
 function exit() { cancelAnimationFrame(raf); $('#story').hidden = true; $('#gate').hidden = false; $('#slide').innerHTML = ''; }
@@ -330,7 +330,7 @@ st.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) return show(+go.dataset.go);
   const a = e.target.closest('[data-act]'); if (!a) return;
   if (a.dataset.act === 'again') return exit();
-  const url = location.origin + location.pathname + (who ? '?yo=' + who.id : '');
+  const url = location.origin + location.pathname;
   const text = who ? `Mi Recap ${G.year} en Amigos de Jorge Lopez ⚽: ${nf(who.n)} mensajes, lugar #${who.rank} y soy "${who.arche.title}" ${who.arche.icon}. Ve el tuyo:` : `El Recap ${G.year} de Amigos de Jorge Lopez ⚽: ${nf(G.n)} mensajes. Ve el tuyo:`;
   if (navigator.share) navigator.share({title: 'Recap ' + G.year, text, url}).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(() => a.textContent = '¡Copiado! ✅'); });
@@ -347,10 +347,8 @@ D.people.forEach(p => { const b = document.createElement('button'); b.className 
 $('#miron').onclick = () => start(null);
 const params = new URLSearchParams(location.search);
 let pre = params.get('yo');
-try { pre = pre || localStorage.getItem('recap-yo'); } catch (e) {}
 const pp = D.people.find(p => p.id === pre);
 if (params.get('s') !== null) { start(pp || null); show(+params.get('s')); paused = true; }   // enlace directo a una lámina
-if (pp) { const d = $('#direct'); d.hidden = false; d.textContent = `▶ Ver el recap de ${pp.nick}`; d.onclick = () => start(pp); }
 })();
 </script>
 </body>
