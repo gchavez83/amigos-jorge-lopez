@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0b12">
+<meta name="robots" content="noindex,nofollow">
+<title>Recap 2026 · Amigos de Jorge Lopez ⚽</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b0b12;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;overflow:hidden;overscroll-behavior:none}
+#app{position:relative;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#111;user-select:none;-webkit-user-select:none}
+@media(min-width:520px) and (min-height:700px){#app{height:min(100dvh - 32px,900px);margin-top:16px;border-radius:28px;box-shadow:0 30px 80px #000c}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+.blob.b1{width:70%;aspect-ratio:1;background:var(--c3);top:-18%;right:-25%}
+.blob.b2{width:60%;aspect-ratio:1;background:var(--c4);bottom:-15%;left:-25%;animation-delay:-7s}
+@keyframes float{to{transform:translate(8%,10%) scale(1.25)}}
+.body{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.a{opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*.22s + .15s)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .8s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i,0)*.22s + .15s)}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.k{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+h1{font-size:clamp(2rem,9.5vw,2.9rem);font-weight:900;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+h1.xl{font-size:clamp(3rem,16vw,4.6rem)}
+h2{font-size:clamp(1.5rem,7vw,2.1rem);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.big{font-size:clamp(4rem,23vw,7rem);font-weight:900;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big.md{font-size:clamp(3.2rem,18vw,5.4rem)}
+.p{font-size:1.08rem;font-weight:600;line-height:1.35;opacity:.95;text-wrap:pretty}
+.hl{color:var(--ac)}
+.tag{display:inline-block;background:var(--ac);color:#111;font-weight:900;padding:.15em .55em;border-radius:.4em;transform:rotate(-2deg)}
+.card{background:#0003;border:1px solid #fff2;border-radius:20px;padding:16px 18px;backdrop-filter:blur(6px)}
+.card .k{font-size:.7rem;margin-bottom:4px}
+.card b{font-size:1.5rem;font-weight:900;letter-spacing:-.02em;display:block;line-height:1.1}
+.card span{font-size:.92rem;font-weight:600;opacity:.9}
+.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}
+/* tragamonedas */
+.reel{display:inline-block;height:1em;line-height:1em;overflow:hidden;vertical-align:bottom}
+.reel>span{display:flex;flex-direction:column;animation:spin calc(1.5s + var(--j)*.28s) cubic-bezier(.12,.75,.2,1) .45s both}
+.reel>span>span{height:1em}
+@keyframes spin{from{transform:translateY(0)}to{transform:translateY(calc(-20em - var(--d)*1em))}}
+.dots span{display:inline-block;animation:bounce 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none}30%{transform:translateY(-.4em)}}
+/* charts */
+.bars{display:flex;align-items:flex-end;gap:4px;height:min(30dvh,220px)}
+.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px;font-size:.62rem;font-weight:800;opacity:.9}
+.bars i{display:block;width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:#fff5;transform-origin:bottom;animation:gy .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*.04s + .5s)}
+.bars .on i{background:var(--ac)}
+.bars .on{opacity:1;color:var(--ac)}
+@keyframes gy{from{transform:scaleY(0)}}
+.rank{display:flex;flex-direction:column;gap:clamp(2px,.7dvh,6px)}
+.rank>div{display:grid;grid-template-columns:1.5em 5.6em 1fr auto 2.4em;align-items:center;gap:6px;font-size:clamp(.72rem,1.9dvh,.9rem);font-weight:700}
+.rank .n{opacity:.7;font-variant-numeric:tabular-nums}
+.rank i{display:block;height:clamp(9px,1.6dvh,14px);border-radius:99px;background:#fff6;transform-origin:left;animation:gx .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*.05s + .4s)}
+.rank .me{font-weight:900;color:var(--ac)}.rank .me i{background:var(--ac)}
+.rank .mv{font-size:.8em;font-weight:900;text-align:right;white-space:nowrap}
+.mv.u{color:#86efac}.mv.d{color:#fca5a5}.mv.e{opacity:.45}
+@keyframes gx{from{transform:scaleX(0)}}
+.words{display:flex;flex-direction:column;gap:2px}
+.words div{font-weight:900;letter-spacing:-.03em;line-height:1.05;display:flex;align-items:baseline;gap:.4em}
+.words small{font-size:.8rem;font-weight:700;opacity:.7;letter-spacing:0}
+.emo{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.emo span{display:flex;flex-direction:column;align-items:center;font-size:.75rem;font-weight:800;gap:2px}
+.emo span:first-child em{font-size:5rem}.emo em{font-style:normal;font-size:2.6rem;line-height:1}
+.aw{display:flex;flex-direction:column;gap:clamp(4px,1dvh,8px)}
+.aw>div{display:grid;grid-template-columns:2em 1fr;gap:8px;align-items:center;background:#0003;border-radius:14px;padding:clamp(5px,1.1dvh,9px) 12px}
+.aw em{font-style:normal;font-size:1.5rem}.aw b{display:block;font-size:.95rem;font-weight:900}
+.aw span{font-size:.74rem;font-weight:600;opacity:.85}.aw .me{outline:2px solid var(--ac)}.aw .me b{color:var(--ac)}
+.icon{font-size:6.5rem;line-height:1}
+/* calendario */
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.4dvh,12px) 16px}
+.cal>div>b{display:block;font-size:.66rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;opacity:.85}
+.cal .m{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal .m i{aspect-ratio:1;border-radius:50%;background:#ffffff1f;max-height:clamp(5px,1.25dvh,11px);max-width:clamp(5px,1.25dvh,11px)}
+.cal .m i.l1{background:#fff8}.cal .m i.l2{background:#fff}.cal .m i.l3{background:var(--ac);box-shadow:0 0 6px var(--ac)}.cal .m i.x{background:none}
+/* mapa de estilos */
+.map{position:relative;aspect-ratio:1;max-height:42dvh;margin:0 auto 14px 18px;background:#0003;border:1px solid #fff3;border-radius:16px;
+  background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:33.33% 33.33%;background-position:-1px -1px}
+.map .cell{position:absolute;width:33.33%;height:33.33%;background:#ffffff26;border-radius:6px}
+.map .pt{position:absolute;transform:translate(-50%,50%);display:flex;flex-direction:column;align-items:center;font-size:.56rem;font-weight:800;line-height:1;gap:2px;white-space:nowrap;opacity:.8}
+.map .pt i{width:8px;height:8px;border-radius:50%;background:#fff}
+.map .pt.me{opacity:1;z-index:2;font-size:.74rem;color:var(--ac)}.map .pt.me i{width:16px;height:16px;background:var(--ac);box-shadow:0 0 0 4px #fff5}
+.map .ax{position:absolute;font-size:.6rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.8;white-space:nowrap}
+.map .ax.x{bottom:-16px;left:0;right:0;display:flex;justify-content:space-between}
+.map .ax.y{left:-6px;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between}
+/* quiz y menu */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz .chip{padding:18px 8px;font-size:1.05rem}
+.quiz .ok{background:#22c55e!important;color:#fff!important;border-color:#fff}.quiz .bad{background:#ef4444!important;color:#fff!important}
+.quiz.done .chip:not(.ok):not(.bad){opacity:.4}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu .chip{padding:clamp(8px,1.6dvh,13px) 6px;font-size:.88rem;border-radius:14px}
+/* gate */
+#gate{--c1:#3b0764;--c2:#0b0b12;--c3:#ec4899;--c4:#2563eb;--ac:#facc15;overflow-y:auto}
+#gate .body{justify-content:flex-start;padding-top:4dvh;flex:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.chips.three{grid-template-columns:1fr 1fr 1fr}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.chip{background:#ffffff1c;border:1px solid #fff3;border-radius:16px;padding:14px 8px;font-weight:800;font-size:1rem;transition:transform .12s,background .12s}
+.chip:active{transform:scale(.94);background:var(--ac);color:#111}
+.ghost{background:none;text-decoration:underline;font-weight:700;opacity:.8;padding:14px;font-size:.92rem}
+.cta{background:var(--ac);color:#111;font-weight:900;border-radius:99px;padding:15px 22px;font-size:1.02rem}
+.cta.alt{background:#fff2;color:#fff;border:1px solid #fff4}
+/* story chrome */
+#prog{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 8px);left:10px;right:10px;display:flex;gap:3px}
+#prog i{flex:1;height:3px;border-radius:9px;background:#fff4;overflow:hidden}
+#prog b{display:block;height:100%;width:0;background:#fff}
+#x{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 18px);right:12px;width:40px;height:40px;border-radius:50%;background:#0004;font-size:1.1rem;font-weight:900}
+#story .screen{padding-top:calc(env(safe-area-inset-top) + 64px)}
+#hint{position:absolute;z-index:5;bottom:calc(env(safe-area-inset-bottom) + 8px);left:0;right:0;text-align:center;font-size:.7rem;font-weight:700;opacity:.55;pointer-events:none}
+.sum{background:#0005;border:1px solid #fff3;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sum .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.sum .g div{min-width:0}.sum .g b{display:block;font-size:1.25rem;font-weight:900;line-height:1.1;overflow-wrap:anywhere}
+.sum .g span{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.btns{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.a,.pop,.bars i,.rank i,.blob,.reel>span,.dots span{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="gate" class="screen">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="body">
+      <div class="k a">Amigos de Jorge Lopez ⚽⚽⚽</div>
+      <h1 class="a" style="--i:1">Tu Recap <span class="tag" id="yr">2026</span></h1>
+      <p class="p a" style="--i:2">Un año de chat, resumido para ti. ¿Quién eres?</p>
+      <button class="cta a" id="direct" style="--i:2" hidden></button>
+      <div class="chips a" id="chips" style="--i:3"></div>
+      <button class="ghost a" id="miron" style="--i:4">Solo vengo de mirón 👀 (ver el del grupo)</button>
+    </div>
+  </section>
+  <section id="story" hidden>
+    <div id="prog"></div>
+    <button id="x" aria-label="Cerrar">✕</button>
+    <div id="slide"></div>
+    <div id="hint">toca para avanzar · mantén para pausar</div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.RECAP, G = D.group, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = n => Number(n).toLocaleString('es-MX');
+const hr = h => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
+const M1 = 'EFMAMJJASOND', M3 = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const THEMES = [
+  ['#7c3aed','#1e1b4b','#f472b6','#22d3ee','#fde047'], ['#be123c','#450a0a','#fb923c','#a855f7','#fde047'],
+  ['#0f766e','#022c22','#a3e635','#38bdf8','#fef08a'], ['#1d4ed8','#0c0a3e','#22d3ee','#c026d3','#fdba74'],
+  ['#c2410c','#431407','#facc15','#e11d48','#fef9c3'], ['#a21caf','#2e1065','#fb7185','#60a5fa','#bef264'],
+  ['#15803d','#052e16','#facc15','#2dd4bf','#fde047'], ['#4338ca','#0b0b12','#ec4899','#3b82f6','#facc15'],
+];
+const DUR = 9000;
+let slides = [], idx = 0, t0 = 0, elapsed = 0, paused = false, hold = false, raf = 0, who = null;
+
+// ---------- piezas ----------
+const A = (i, cls, html, tag = 'div') => `<${tag} class="${cls}" style="--i:${i}">${html}</${tag}>`;
+const strip = '0123456789'.repeat(3).split('').map(d => `<span>${d}</span>`).join('');
+const reel = n => { let j = 0; return nf(n).split('').map(c => /\d/.test(c) ? `<span class="reel"><span style="--d:${c};--j:${j++}">${strip}</span></span>` : c).join(''); };
+const dots = '<span class="dots"><span>.</span><span>.</span><span>.</span></span>';
+const bars = (vals, labels, on) => { const mx = Math.max(...vals, 1);
+  return `<div class="bars">${vals.map((v, j) => `<div class="${j === on ? 'on' : ''}" style="--j:${j}"><i style="height:${Math.max(v / mx * 100, 1.5)}%"></i>${labels[j] ?? ''}</div>`).join('')}</div>`; };
+const chrono = h => { const s = (a, b) => h.slice(a, b).reduce((x, y) => x + y, 0), t = s(0, 24) || 1;
+  const o = [['madrugador', s(5, 10), '🌅'], ['de mediodía', s(10, 14), '☀️'], ['de la tarde', s(14, 19), '🌇'], ['nocturno', s(19, 24) + s(0, 5), '🌙']].sort((a, b) => b[1] - a[1])[0];
+  return {name: o[0], icon: o[2], pct: Math.round(o[1] / t * 100)}; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const quiz = (i, opts) => A(i, 'quiz a', opts.map(o => `<button class="chip" data-q="${o.ok ? 1 : 0}">${esc(o.t)}</button>`).join('')) + '<div class="p" id="qr" style="min-height:1.4em"></div>';
+const calendar = cal => `<div class="cal">${cal.map((days, m) => { const off = (new Date(G.year, m, 1).getDay() + 6) % 7;
+  return `<div><b>${M3[m]}</b><div class="m">${'<i class="x"></i>'.repeat(off)}${days.split('').map(l => `<i class="l${l}"></i>`).join('')}</div></div>`; }).join('')}</div>`;
+
+// mapa de estilos: x = cuánto escribes, y = qué tan nocturno
+const STYLES = [['Madrugador discreto', 'Tempranero', 'Despertador del grupo'], ['Observador', 'Equilibrado', 'Todoterreno'], ['Búho silencioso', 'Trasnochador', 'Vampiro del chat']];
+const MAP = (() => { const act = D.people.filter(p => p.n >= 30);
+  const nite = p => (p.hours.slice(19).reduce((a, b) => a + b, 0) + p.hours.slice(0, 5).reduce((a, b) => a + b, 0)) / p.n;
+  const ys = act.map(nite), y0 = Math.min(...ys), y1 = Math.max(...ys), ymid = ys.slice().sort((a, b) => a - b)[ys.length >> 1];
+  const xs = D.people.map(p => Math.log(p.n)), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const cell = v => Math.min(2, Math.floor(v * 3));
+  return D.people.map(p => { const x = (Math.log(p.n) - x0) / (x1 - x0 || 1), y = ((p.n >= 30 ? nite(p) : ymid) - y0) / (y1 - y0 || 1);
+    return {nick: p.nick, x, y, cx: cell(x), cy: cell(y)}; }); })();
+
+function build(p) {            // p = persona o null (modo grupo)
+  const me = !!p, s = p || G, S = [], lite = me && p.n < 30, pl = (n, w) => `${nf(n)} ${w}${n === 1 ? '' : 's'}`;
+  const add = (t, f, o = {}) => S.push({t, f, ...o});
+  const growth = G.prev ? Math.round((G.n / G.prev - 1) * 100) : 0;
+
+  if (me) add('', () => A(0, 'k a', 'Amigos de Jorge Lopez ⚽⚽⚽') + A(1, 'a', `Hola, <span class="hl">${esc(p.nick)}</span> 👋`, 'h1') +
+    A(2, 'p a', `Otro año de carrilla, futbol y mensajes a deshoras. Vamos a ver qué hiciste en el chat este <b>${G.year}</b>.`) + A(4, 'p a', '¿Listo? 👉'));
+
+  add('El año del grupo', () => A(0, 'k a', `El grupo en ${G.year}`) + A(1, 'a', 'Este año mandamos' + dots, 'h2') + A(2, 'big a hl', reel(G.n)) + A(10, 'a', 'mensajes', 'h2') +
+    (G.prev ? A(12, 'p a', growth >= 0 ? `Eso es <span class="tag">+${growth}%</span> que en ${G.year - 1}. Algo pasó este año… ⚽🏆` : `${-growth}% menos que en ${G.year - 1}. ¿Qué pasó, banda?`) : '') +
+    A(13, 'p a', `Entre ${G.people} cuates, en ${G.activeDays} días con plática (al ${G.lastLabel}).`));
+
+  if (me) add('Tus mensajes', () => A(0, 'k a', 'Tu aportación') + A(1, 'a', 'De esos, tú escribiste' + dots, 'h2') + A(2, 'big a hl', reel(p.n)) +
+    A(10, 'p a', lite ? 'Pocos, pero sustanciosos. Sabemos que lo lees todo. 👀' : `Uno de cada <b>${Math.max(1, Math.round(G.n / p.n))}</b> mensajes del grupo salió de tu teclado (${p.pct}%).`) +
+    `<div class="row">${A(11, 'card a', `<div class="k">Días activo</div><b>${p.activeDays}</b><span>de ${G.span}</span>`)}${A(12, 'card a', `<div class="k">Mejor racha</div><b>${pl(p.streak, 'día')}</b><span>${p.streak === 1 ? 'seguido' : 'seguidos'} escribiendo</span>`)}</div>`);
+
+  if (!lite) add('Calendario', () => A(0, 'k a', me ? 'Tu año, día por día' : 'El año, día por día') +
+    A(1, 'a', `${me ? 'Apareciste' : 'Hubo plática'} <span class="hl">${s.activeDays}</span> de ${G.span} días`, 'h2') + A(2, 'a', calendar(s.cal)) +
+    A(4, 'p a', `<small style="font-size:.8rem;opacity:.8">Cada punto es un día. Los amarillos fueron ${me ? 'tus días más intensos' : 'los días más intensos'}.</small>`));
+
+  const top = G.ranking[0][0];
+  add('', () => A(0, 'k a', 'Adivina') + A(1, 'a', `¿Quién crees que escribió más este ${G.year}?`, 'h2') +
+    quiz(2, shuffle(G.ranking.slice(0, 4).map(r => ({t: r[0], ok: r[0] === top})))), {quiz: 1});
+
+  add('Ranking', () => A(0, 'k a', 'El ranking') + A(1, 'a', me ? `Quedaste en el lugar <span class="tag">#${p.rank}</span>` : 'Los que más escribieron', 'h2') +
+    A(2, 'rank a', G.ranking.map(([n, v, pr], j) => { const d = pr ? pr - (j + 1) : null;
+      const mv = d === null ? '<span class="mv u">★</span>' : d > 0 ? `<span class="mv u">▲${d}</span>` : d < 0 ? `<span class="mv d">▼${-d}</span>` : '<span class="mv e">=</span>';
+      return `<div class="${me && n === p.nick ? 'me' : ''}" style="--j:${j}"><span class="n">${j + 1}</span><span>${esc(n)}</span><i style="width:${Math.max(v / G.ranking[0][1] * 100, 2)}%"></i><span class="n">${nf(v)}</span>${mv}</div>`; }).join('')) +
+    A(4, 'p a', `<small style="font-size:.74rem;opacity:.75">▲▼ lugares que subió o bajó contra ${G.year - 1}</small>`));
+
+  if (!lite) {
+    const others = shuffle([...Array(12).keys()].filter(m => m !== s.bestMonth.m)).slice(0, 3);
+    const opts = [s.bestMonth.m, ...others].sort((a, b) => a - b).map(m => ({t: MESES[m], ok: m === s.bestMonth.m}));
+    add('', () => A(0, 'k a', 'Adivina') + A(1, 'a', me ? '¿En qué mes crees que escribiste más?' : '¿Cuál fue el mes con más plática?', 'h2') + quiz(2, opts), {quiz: 1});
+
+    add('Mejor mes', () => A(0, 'k a', me ? 'Tu mejor mes' : 'El mejor mes') + A(1, 'a', `${me ? 'Te desataste en' : 'El chat explotó en'} <span class="hl">${s.bestMonth.name}</span>`, 'h1') +
+      A(2, 'p a', `${nf(s.bestMonth.n)} mensajes en un solo mes.`) + A(3, 'a', bars(s.months, M1, s.bestMonth.m)) +
+      (me ? A(5, 'p a', p.bestMonth.m === G.bestMonth.m ? 'Igual que todo el grupo: ese mes nadie soltó el teléfono.' : `El grupo, en cambio, tuvo su pico en <b>${G.bestMonth.name}</b>.`) : ''));
+
+    add('Semana y día récord', () => A(0, 'k a', 'Momentos pico') + A(1, 'a', me ? 'Tu semana y tu día récord' : 'La semana y el día récord', 'h2') +
+      A(2, 'card a', `<div class="k">Mejor semana</div><b>${s.bestWeek.label}</b><span>${nf(s.bestWeek.n)} mensajes en 7 días</span>`) +
+      A(4, 'card a', `<div class="k">Día más intenso</div><b>${s.bestDay.label}</b><span>${nf(s.bestDay.n)} mensajes en un día` +
+        (s.bestDay.words.length ? `<br>Ese día se hablaba de: <b style="display:inline;font-size:1em" class="hl">${s.bestDay.words.map(esc).join(', ')}</b>` : '') + '</span>') +
+      (me && p.bestDay.label !== G.bestDay.label ? A(6, 'p a', `El día más loco del grupo fue el <b>${G.bestDay.label}</b> (${nf(G.bestDay.n)} mensajes).`) : ''));
+
+    add('Horario', () => { const c = chrono(s.hours); return A(0, 'k a', me ? 'Tu horario' : 'El horario del chat') +
+      A(1, 'a', `${me ? 'Tu hora pico:' : 'Hora pico:'} <span class="hl">${hr(s.peakHour)}</span>`, 'h1') +
+      A(2, 'a', bars(s.hours, s.hours.map((_, h) => h % 6 === 0 ? hr(h).replace(' ', '') : ''), s.peakHour)) +
+      A(4, 'p a', `${c.icon} ${me ? 'Eres' : 'Somos un grupo'} <b>${c.name}</b>: ${c.pct}% de ${me ? 'tus' : 'los'} mensajes caen en esa franja.`) +
+      A(5, 'p a', `${me ? 'Tu día favorito para escribir' : 'El día con más plática'}: <span class="tag">${s.topWd}</span>`); });
+  }
+
+  if (s.words.length >= 4) add('Palabras', () => { const top = s.words.slice(0, 7), mx = top[0][1];
+    return A(0, 'k a', me ? 'Tus palabras del año' : 'Las palabras del año') + A(1, 'p a', me ? 'Lo que más salió de tu teclado:' : 'Lo que más se dijo en el chat:') +
+    `<div class="words">${top.map(([w, c], j) => `<div class="a${j ? '' : ' hl'}" style="--i:${j + 2};font-size:${(1.25 + 1.9 * Math.sqrt(c / mx)).toFixed(2)}rem">${esc(w)} <small>×${nf(c)}</small></div>`).join('')}</div>` +
+    (me && p.sig.length ? A(10, 'card a', `<div class="k">Tu palabra insignia</div><b class="hl">“${esc(p.sig[0][0])}”</b><span>La dijiste ${p.sig[0][1]} veces. Nadie la usa como tú.</span>`) : ''); });
+
+  add('Risas y emojis', () => A(0, 'k a', 'Risas y emojis') +
+    (s.emojis.length ? A(1, 'a', me ? 'Tu emoji del año' : 'El emoji del año', 'h2') + A(2, 'emo pop', s.emojis.slice(0, 5).map(([e, c]) => `<span><em>${e}</em>×${nf(c)}</span>`).join('')) : A(1, 'a', 'Cero emojis. Sobrio.', 'h2')) +
+    A(4, 'card a', `<div class="k">Jajaja</div><b>${nf(s.laughs)}</b><span>mensajes con risa${me && p.laughs ? ` · uno de cada ${Math.max(1, Math.round(p.n / p.laughs))}` : ''}</span>`) +
+    `<div class="row">${A(5, 'card a', `<div class="k">Multimedia</div><b>${nf(s.media)}</b><span>fotos, stickers, audios</span>`)}${A(6, 'card a', `<div class="k">Links</div><b>${nf(s.links)}</b><span>compartidos</span>`)}</div>`);
+
+  if (me && p.buddyTo) {
+    add('', () => A(0, 'k a', 'Tu compa del chat') + A(1, 'a', 'Hay alguien a quien nunca dejas en visto' + dots, 'h1') + A(4, 'icon pop', '🥁'), {dur: 4200});
+    add('Tu compa', () => A(0, 'k a', 'Tu compa del chat') + A(1, 'p a', 'Al que más le contestas es…') + A(3, 'xl pop', `<span class="hl">${esc(p.buddyTo[0])}</span>`, 'h1') +
+      A(5, 'p a', `Le respondiste al instante <b>${nf(p.buddyTo[1])}</b> veces. Consíganse un cuarto. 😏`) +
+      (p.buddyFrom ? A(7, 'card a', `<div class="k">Y el que más te contesta a ti</div><b>${esc(p.buddyFrom[0])}</b><span>${nf(p.buddyFrom[1])} respuestas ${p.buddyFrom[0] === p.buddyTo[0] ? '· es mutuo ❤️' : ''}</span>`) : ''));
+  }
+
+  if (me) add('Tu personalidad', () => A(0, 'k a', `Tu personalidad ${G.year}`) + A(1, 'p a', 'Según tus mensajes, en este chat eres' + dots) + A(6, 'icon pop', p.arche.icon) +
+    A(7, 'a', `<span class="hl">${esc(p.arche.title)}</span>`, 'h1') + A(9, 'p a', esc(p.arche.text)));
+
+  add('Mapa de estilos', () => { const mine = me && MAP.find(m => m.nick === p.nick), same = mine ? MAP.filter(m => m !== mine && m.cx === mine.cx && m.cy === mine.cy).map(m => m.nick) : [];
+    return A(0, 'k a', 'El mapa del chat') + A(1, 'a', mine ? `Tu estilo: <span class="hl">${STYLES[mine.cy][mine.cx]}</span>` : 'Cada quien su estilo', 'h2') +
+    A(2, 'a', `<div class="map">${mine ? `<div class="cell" style="left:${mine.cx * 33.33}%;bottom:${mine.cy * 33.33}%"></div>` : ''}` +
+      MAP.map(m => `<div class="pt${m === mine ? ' me' : ''}" style="left:${7 + m.x * 86}%;bottom:${7 + m.y * 86}%"><i></i>${esc(m.nick)}</div>`).join('') +
+      '<div class="ax x"><span>← callado</span><span>intenso →</span></div><div class="ax y"><span>← mañanero</span><span>nocturno →</span></div></div>') +
+    (mine ? A(4, 'p a', same.length ? `Comparten tu cuadro: <b>${same.map(esc).join(', ')}</b>.` : 'Nadie más cae en tu cuadro. Eres único. 🦄') : A(4, 'p a', 'A la derecha los que más escriben; arriba los más desvelados.')); });
+
+  add('Premios', () => A(0, 'k a', `Premios ${G.year}`) + A(1, 'a', 'Y los ganadores son…', 'h2') +
+    A(2, 'aw a', G.awards.map(a => `<div class="${me && a.nick === p.nick ? 'me' : ''}"><em>${a.icon}</em><div><b>${esc(a.title)}: ${esc(a.nick)}</b><span>${esc(a.value)}</span></div></div>`).join('')));
+
+  add('Histórico', () => { const h = me ? p.hist : G.hist, ys = Object.keys(h.years), vs = ys.map(y => h.years[y]);
+    return A(0, 'k a', 'El histórico') + A(1, 'a', me ? `Desde ${G.hist.since} llevas` : `Desde ${G.hist.since} llevamos`, 'h2') + A(2, 'big md a hl', reel(h.total)) + A(9, 'a', 'mensajes', 'h2') +
+    A(10, 'a', bars(vs, ys.map(y => "'" + y.slice(2)), ys.length - 1)) +
+    A(12, 'p a', me ? `Lugar <span class="tag">#${p.hist.rank}</span> de todos los tiempos en el grupo.` : 'Y los que faltan. 🍻'); });
+
+  add(me ? 'Tu tarjeta' : 'La tarjeta', () => A(0, 'k a', `Recap ${G.year} · Amigos de Jorge Lopez ⚽`) +
+    A(1, 'sum a', `<h2>${me ? esc(p.nick) : 'El grupo'} ${me ? p.arche.icon : '⚽'}</h2>${me ? `<div class="p hl" style="font-weight:900">${esc(p.arche.title)}</div>` : ''}<div class="g">` +
+      [[nf(s.n), 'Mensajes'], me ? ['#' + p.rank + ' de ' + G.people, 'Ranking'] : [G.people, 'Cuates'], [s.bestMonth.name, 'Mejor mes'], [hr(s.peakHour), 'Hora pico'],
+       [s.words[0] ? esc(s.words[0][0]) : '—', 'Palabra top'], [s.emojis[0] ? s.emojis[0][0] : '—', 'Emoji top'],
+       me && p.buddyTo ? [esc(p.buddyTo[0]), 'Tu compa'] : [s.topWd, 'Día favorito'], [pl(s.streak, 'día'), 'Mejor racha']]
+      .map(([v, l]) => `<div><span>${l}</span><b>${v}</b></div>`).join('') + '</div>') +
+    A(3, 'btns a', `<button class="cta" data-act="share">Compartir 📲</button>`) +
+    A(4, 'p a', '<small style="opacity:.7;font-size:.78rem">Tip: tómale captura a tu tarjeta y mándala al grupo.</small>'));
+
+  add('', () => A(0, 'k a', `Recap ${G.year}`) + A(1, 'a', '¿Qué quieres volver a ver?', 'h2') +
+    A(2, 'menu a', S.map((sl, i) => sl.t ? `<button class="chip" data-go="${i}">${esc(sl.t)}</button>` : '').join('')) +
+    A(3, 'btns a', `<button class="cta alt" data-act="again">Ver el de alguien más</button>`) +
+    A(4, 'p a', '<small style="opacity:.7;font-size:.78rem">Gracias por otro año, banda. 🍻</small>'));
+  return S;
+}
+
+// ---------- motor de stories ----------
+function show(i) {
+  idx = Math.max(0, Math.min(slides.length - 1, i));
+  const th = THEMES[idx % THEMES.length], sl = slides[idx];
+  $('#slide').innerHTML = `<div class="screen" style="--c1:${th[0]};--c2:${th[1]};--c3:${th[2]};--c4:${th[3]};--ac:${th[4]}"><div class="blob b1"></div><div class="blob b2"></div><div class="body">${sl.f()}</div></div>`;
+  document.querySelectorAll('#prog b').forEach((b, j) => b.style.width = j < idx ? '100%' : '0');
+  $('#hint').hidden = idx > 1;
+  hold = !!sl.quiz;
+  elapsed = 0; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+}
+function tick(t) {
+  if (!paused && !hold) elapsed += t - t0;
+  t0 = t;
+  const last = idx === slides.length - 1, k = last ? 1 : Math.min(1, elapsed / (slides[idx].dur || DUR));
+  const b = document.querySelectorAll('#prog b')[idx]; if (b) b.style.width = k * 100 + '%';
+  if (k >= 1 && !last) return show(idx + 1);
+  if (!last) raf = requestAnimationFrame(tick);
+}
+function start(p) {
+  who = p; slides = build(p);
+  $('#prog').innerHTML = slides.map(() => '<i><b></b></i>').join('');
+  $('#gate').hidden = true; $('#story').hidden = false;
+  try { history.replaceState(null, '', p ? '?yo=' + p.id : location.pathname); localStorage.setItem('recap-yo', p ? p.id : ''); } catch (e) {}
+  show(0);
+}
+function exit() { cancelAnimationFrame(raf); $('#story').hidden = true; $('#gate').hidden = false; $('#slide').innerHTML = ''; }
+
+let downT = 0, downX = 0;
+const st = $('#story');
+st.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; downT = performance.now(); downX = e.clientX; paused = true; });
+const up = e => { if (!downT) return; const held = performance.now() - downT, dx = e.clientX - downX; downT = 0; paused = false;
+  if (e.type === 'pointercancel') return;
+  const r = st.getBoundingClientRect();
+  if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  else if (held < 300) show(idx + ((e.clientX - r.left) < r.width * .3 ? -1 : 1)); };
+st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+st.addEventListener('contextmenu', e => e.preventDefault());
+st.addEventListener('click', e => {
+  const q = e.target.closest('[data-q]');
+  if (q) { const box = q.parentElement; if (box.classList.contains('done')) return; box.classList.add('done');
+    const ok = q.dataset.q === '1'; q.classList.add(ok ? 'ok' : 'bad'); box.querySelector('[data-q="1"]').classList.add('ok');
+    $('#qr').innerHTML = ok ? '<b>¡Correeecto!</b> 🎉' : '<b>Nop.</b> Ahí te va la respuesta… 👀';
+    const cur = idx; setTimeout(() => { if (idx === cur && !st.hidden) show(cur + 1); }, 1500); return; }
+  const go = e.target.closest('[data-go]'); if (go) return show(+go.dataset.go);
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  if (a.dataset.act === 'again') return exit();
+  const url = location.origin + location.pathname + (who ? '?yo=' + who.id : '');
+  const text = who ? `Mi Recap ${G.year} en Amigos de Jorge Lopez ⚽: ${nf(who.n)} mensajes, lugar #${who.rank} y soy "${who.arche.title}" ${who.arche.icon}. Ve el tuyo:` : `El Recap ${G.year} de Amigos de Jorge Lopez ⚽: ${nf(G.n)} mensajes. Ve el tuyo:`;
+  if (navigator.share) navigator.share({title: 'Recap ' + G.year, text, url}).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(() => a.textContent = '¡Copiado! ✅'); });
+$('#x').addEventListener('click', exit);
+document.addEventListener('keydown', e => { if (st.hidden) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1); else if (e.key === 'ArrowLeft') show(idx - 1); else if (e.key === 'Escape') exit(); });
+document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+
+// ---------- inicio ----------
+$('#yr').textContent = G.year;
+const chips = $('#chips');
+if (D.people.length > 12) chips.classList.add('three');
+D.people.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = p.nick; b.onclick = () => start(p); chips.appendChild(b); });
+$('#miron').onclick = () => start(null);
+const params = new URLSearchParams(location.search);
+let pre = params.get('yo');
+try { pre = pre || localStorage.getItem('recap-yo'); } catch (e) {}
+const pp = D.people.find(p => p.id === pre);
+if (params.get('s') !== null) { start(pp || null); show(+params.get('s')); paused = true; }   // enlace directo a una lámina
+if (pp) { const d = $('#direct'); d.hidden = false; d.textContent = `▶ Ver el recap de ${pp.nick}`; d.onclick = () => start(pp); }
+})();
+</script>
+</body>
+</html>
